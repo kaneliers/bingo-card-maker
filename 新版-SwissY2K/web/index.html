@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关键词 Bingo 卡片生成器</title>
+<link rel="stylesheet" href="fonts/fusion-pixel-12px/Fusion-Pixel-12px-Proportional-Simplified-Chinese.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="strip" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <p class="kicker"><span>Swiss × Y2K</span><span>Ver 3.0</span></p>
+      <h1 class="word">BINGO</h1>
+      <p class="mast-sub">关键词卡片生成器<span>KEYWORD CARDS</span></p>
+    </header>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="sec-n">01</span>卡片标题<span class="sec-en">Title</span></h2>
+      <input id="title" type="text" value="关键词 Bingo">
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="sec-n">02</span>关键词<span class="sec-en">Keywords</span></h2>
+      <textarea id="words" placeholder="晨会&#10;外卖到了&#10;临时加需求&#10;打印机卡纸"></textarea>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <p id="hint" class="hint"></p>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="sec-n">03</span>免费格<span class="sec-en">Free space</span></h2>
+      <label class="chk"><input id="freeOn" type="checkbox" checked> 中间留一格免费格</label>
+      <div class="row2">
+        <label>免费格文字
+          <input id="freeText" type="text" value="免费">
+        </label>
+        <label>免费格位置
+          <select id="freePos">
+            <option value="center">正中间</option>
+            <option value="random">随机一格</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="sec-n">04</span>版式<span class="sec-en">Grid</span></h2>
+      <div class="row2">
+        <label>列数<input id="cols" type="number" min="2" max="10" value="5"></label>
+        <label>行数<input id="rows" type="number" min="2" max="10" value="5"></label>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="sec-n">05</span>规格<span class="sec-en">Spec · mm</span></h2>
+      <div class="row2">
+        <label>卡片宽<input id="w" type="number" min="40" max="400" step="1" value="132"></label>
+        <label>卡片高<input id="h" type="number" min="40" max="400" step="1" value="120"></label>
+      </div>
+      <div class="row2 mt">
+        <label>字号<input id="fontSize" type="number" min="1.2" max="20" step="0.1" value="3.4"></label>
+        <label>行高<input id="lineHeight" type="number" min="0.9" max="2.5" step="0.05" value="1.3"></label>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="sec-n">06</span>拼图<span class="sec-en">Sheet</span></h2>
+      <div class="row2">
+        <label>生成几张<input id="count" type="number" min="1" max="60" value="8"></label>
+        <label>每行几张<input id="perRow" type="number" min="1" max="12" value="2"></label>
+      </div>
+      <div class="row2 mt">
+        <label>边距<input id="margin" type="number" min="0" max="60" step="1" value="10"></label>
+        <label>间距<input id="gap" type="number" min="0" max="60" step="1" value="8"></label>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="sec-n">07</span>美术风格<span class="sec-en">Style</span></h2>
+      <input id="style" type="hidden" value="swiss">
+      <div class="swatches" id="styleSwatches"></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="sec-n">08</span>卡片字体<span class="sec-en">Typeface</span></h2>
+      <select id="font">
+        <option value="auto">跟随风格</option>
+        <option value="sans">思源黑体</option>
+        <option value="mono">Maple Mono</option>
+        <option value="pixel">像素体</option>
+        <option value="serif">思源宋体</option>
+      </select>
+    </section>
+
+    <div class="actions">
+      <button id="gen" class="btn-chrome"><span>生成卡片</span><span class="btn-en">Generate</span></button>
+
+      <div class="export-row">
+        <button id="pngBtn" class="btn-flat"><span>导出 PNG</span><span class="btn-en">Image</span></button>
+        <select id="dpi" aria-label="PNG 分辨率">
+          <option value="150">150 dpi</option>
+          <option value="300">300 dpi</option>
+          <option value="600">600 dpi</option>
+        </select>
+      </div>
+      <button id="svgBtn" class="btn-flat"><span>导出 SVG</span><span class="btn-en">Vector</span></button>
+      <button id="htmlBtn" class="btn-flat"><span>导出交互 HTML</span><span class="btn-en">Playable</span></button>
+
+      <p id="status" class="status"></p>
+      <p class="note">PNG 会把字体固化在图里。SVG 和交互 HTML 只写字体名，换到没装这些字体的机器上会回退成系统字体。</p>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <header class="bars" id="bars" hidden></header>
+    <section class="empty" id="empty">
+      <p class="empty-kicker">尚未生成 / No cards yet</p>
+      <ol class="steps">
+        <li><b>01</b><span>在左侧填入关键词，逗号、顿号或换行分隔都行。</span></li>
+        <li><b>02</b><span>词的数量要够格子数减一，不够时按钮会变灰。</span></li>
+        <li><b>03</b><span>选好规格、风格和字体，点「生成卡片」。</span></li>
+        <li><b>04</b><span>导出 PNG、SVG，或可以点着玩的交互 HTML。</span></li>
+      </ol>
+    </section>
+    <div class="sheet-wrap" id="sheetWrap" hidden>
+      <div id="sheet"></div>
+    </div>
+  </main>
+</div>
+
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

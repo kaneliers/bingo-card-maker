@@ -1,0 +1,11 @@
+# 编译产物：exe 用 GitHub Releases 分发，不进仓库
+*.exe
+
+# 第三方源码：上游 cherdt/BingoCardGenerator 没有许可证，不能公开再分发
+原版网页版/
+
+# 系统与编辑器文件
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
