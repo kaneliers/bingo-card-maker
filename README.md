@@ -19,7 +19,9 @@
 
 ## 怎么跑起来
 
-**直接用**：从 Releases 下载 `关键词Bingo-SwissY2K.exe`，双击即可。需要 Windows 10/11 和 Microsoft Edge WebView2。
+**在线用**：打开 <https://kaneliers.github.io/bingo-card-maker/>，不用装任何东西，发给朋友一个链接就行。
+
+**直接用**：从 Releases 下载 `Bingo-SwissY2K.exe`，双击即可。需要 Windows 10/11 和 Microsoft Edge WebView2。
 
 **当网页用**：`新版-SwissY2K/web/` 是纯静态站点，不依赖 Go 外壳，本地双击 `index.html` 就能用，也可以整个目录上传到任意静态托管。
 
